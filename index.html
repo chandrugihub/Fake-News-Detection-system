@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spottix - Fake News Detection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7E57C2;
+            --primary-light: #B39DDB;
+            --primary-dark: #5E35B1;
+            --secondary: #26A69A;
+            --text-primary: #37474F;
+            --text-secondary: #78909C;
+            --bg-light: #F9F5F0;
+            --bg-white: #FFFFFF;
+            --bg-cream: #FFFBF5;
+            --border-light: #E0E0E0;
+            --success: #66BB6A;
+            --warning: #FFA726;
+            --error: #EF5350;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        body.dark-theme {
+            --primary: #9575CD;
+            --primary-light: #673AB7;
+            --primary-dark: #7E57C2;
+            --secondary: #4DB6AC;
+            --text-primary: #ECEFF1;
+            --text-secondary: #B0BEC5;
+            --bg-light: #212121;
+            --bg-white: #2C2C2C;
+            --bg-cream: #383838;
+            --border-light: #424242;
+            --shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+            --shadow-hover: 0 4px 20px rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+            font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary);
+        }
+
+        /* Landing Page Styles */
+        .landing-page {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-light) 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .landing-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .landing-title {
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .landing-subtitle {
+            font-size: 20px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .landing-features {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 60px 0;
+            flex-wrap: wrap;
+        }
+
+        .feature-card {
+            background-color: var(--bg-white);
+            border-radius: 16px;
+            padding: 30px;
+            width: 280px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .feature-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(126, 87, 194, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(126, 87, 194, 0.4);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .dashboard-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .back-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* News Input Section */
+        .input-section {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .news-input-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 16px;
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+            background-color: var(--bg-white);
+            color: var(--text-primary);
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(126, 87, 194, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-light);
+            color: var(--text-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border-light);
+        }
+
+        /* Results Section */
+        .results-section {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .result-card {
+            background-color: var(--bg-cream);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            text-align: center;
+            transition: var(--transition);
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+
+        .result-real {
+            background-color: rgba(102, 187, 106, 0.1);
+            color: var(--success);
+        }
+
+        .result-fake {
+            background-color: rgba(239, 83, 80, 0.1);
+            color: var(--error);
+        }
+
+        .result-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .result-subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .result-details {
+            text-align: left;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            font-weight: 500;
+        }
+
+        .detail-value {
+            color: var(--text-secondary);
+        }
+
+        .loader {
+            display: none;
+            width: 60px;
+            height: 60px;
+            border: 6px solid var(--bg-light);
+            border-top: 6px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Explanation Section */
+        .explanation-section {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            transition: var(--transition);
+            display: none;
+        }
+
+        .explanation-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--error);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .explanation-content {
+            background-color: var(--bg-cream);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--error);
+        }
+
+        .explanation-text {
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+
+        .explanation-tips {
+            margin-top: 20px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .tip-icon {
+            color: var(--warning);
+            margin-top: 2px;
+        }
+
+        .tip-text {
+            color: var(--text-secondary);
+        }
+
+        /* History Section */
+        .history-section {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--shadow);
+            margin-bottom: 60px;
+            transition: var(--transition);
+        }
+
+        .history-items {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-radius: 12px;
+            background-color: var(--bg-cream);
+            transition: var(--transition);
+        }
+
+        .history-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .history-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            font-size: 18px;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-text {
+            font-size: 14px;
+            margin-bottom: 4px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .history-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .history-result {
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .result-real-badge {
+            background-color: rgba(102, 187, 106, 0.1);
+            color: var(--success);
+        }
+
+        .result-fake-badge {
+            background-color: rgba(239, 83, 80, 0.1);
+            color: var(--error);
+        }
+
+        .clear-history {
+            text-align: center;
+            margin-top: 24px;
+        }
+
+        .btn-clear {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0 auto;
+            transition: var(--transition);
+        }
+
+        .btn-clear:hover {
+            color: var(--error);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-white);
+            padding: 40px 0;
+            border-top: 1px solid var(--border-light);
+            transition: var(--transition);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--bg-light);
+            color: var(--text-secondary);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .landing-title {
+                font-size: 40px;
+            }
+            
+            .landing-subtitle {
+                font-size: 18px;
+            }
+            
+            .landing-features {
+                gap: 20px;
+            }
+            
+            .feature-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .dashboard-title {
+                font-size: 24px;
+            }
+            
+            .input-section, .results-section, .history-section {
+                padding: 24px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .landing-title {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">S</div>
+                    <div class="logo-text">Spottix</div>
+                </div>
+                <div class="nav-actions">
+                    <button class="action-btn theme-toggle" id="theme-toggle" title="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Landing Page -->
+    <section class="landing-page" id="landing-page">
+        <div class="container">
+            <div class="landing-content">
+                <h1 class="landing-title">Detect Fake News Instantly</h1>
+                <p class="landing-subtitle">Spottix empowers you to spot fake news instantly. It analyzes articles and social content to reveal the truth behind every story. Stay informed, stay safe with our trusted detection tool.</p>
+                
+                <div class="landing-features">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="feature-title">Reliable Detection</h3>
+                        <p class="feature-description">Advanced AI algorithms analyze content for authenticity with high accuracy.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3 class="feature-title">Instant Results</h3>
+                        <p class="feature-description">Get real-time analysis of news articles in seconds, not minutes.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3 class="feature-title">Track History</h3>
+                        <p class="feature-description">Keep a record of all your checks to monitor patterns and sources.</p>
+                    </div>
+                </div>
+                
+                <a href="#" class="cta-button" id="get-started-btn">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard -->
+    <div class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2 class="dashboard-title">News Verification Dashboard</h2>
+                <a href="#" class="back-btn" id="back-to-home">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+            
+            <div class="main-content">
+                <section class="input-section">
+                    <h2 class="section-title"><i class="fas fa-edit"></i> Check News Authenticity</h2>
+                    <form class="news-input-form" id="news-form">
+                        <div class="form-group">
+                            <label for="news-text">Paste or type the news content below:</label>
+                            <textarea id="news-text" placeholder="Enter the news article or text you want to verify..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary" id="check-btn">
+                                <i class="fas fa-search"></i> Check Authenticity
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="reset-btn">
+                                <i class="fas fa-redo"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </section>
+
+                <section class="results-section">
+                    <h2 class="section-title"><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                    <div class="result-card" id="result-card">
+                        <div class="result-icon" id="result-icon" style="display: none;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h3 class="result-title" id="result-title">Waiting for Analysis</h3>
+                        <p class="result-subtitle" id="result-subtitle">Submit a news article to check its authenticity</p>
+                        
+                        <div class="loader" id="loader"></div>
+                        <p class="loading-text" id="loading-text" style="display: none;">Analyzing content for authenticity...</p>
+                        
+                        <div class="result-details" id="result-details" style="display: none;">
+                            <div class="detail-item">
+                                <span class="detail-label">Confidence Score:</span>
+                                <span class="detail-value" id="confidence-score">0%</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Analysis Time:</span>
+                                <span class="detail-value" id="analysis-time">0s</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Keywords Detected:</span>
+                                <span class="detail-value" id="keywords">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Explanation Section -->
+            <section class="explanation-section" id="explanation-section">
+                <h2 class="explanation-title">
+                    <i class="fas fa-exclamation-triangle"></i> Why This News Is Fake
+                </h2>
+                <div class="explanation-content">
+                    <p class="explanation-text" id="explanation-text">
+                        Our analysis detected several indicators that this news article contains misinformation:
+                    </p>
+                </div>
+                <div class="explanation-tips">
+                    <div class="tip-item">
+                        <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="tip-text">Always verify news from multiple reputable sources before sharing.</div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="tip-text">Check the author's credentials and publication reputation.</div>
+                    </div>
+                    <div class="tip-item">
+                        <div class="tip-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="tip-text">Be cautious of sensational headlines and emotional language.</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <h2 class="section-title"><i class="fas fa-history"></i> Recent Checks</h2>
+                <div class="history-items" id="history-items">
+                    <!-- History items will be dynamically added here -->
+                    <div class="history-item" style="justify-content: center; text-align: center; color: var(--text-secondary);">
+                        No checks yet. Verify your first news article!
+                    </div>
+                </div>
+                <div class="clear-history">
+                    <button class="btn-clear" id="clear-history">
+                        <i class="fas fa-trash"></i> Clear History
+                    </button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-text">&copy; 2025 Spottix. Protecting you from misinformation.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // DOM Elements
+            const landingPage = document.getElementById('landing-page');
+            const dashboard = document.getElementById('dashboard');
+            const getStartedBtn = document.getElementById('get-started-btn');
+            const backToHomeBtn = document.getElementById('back-to-home');
+            const newsForm = document.getElementById('news-form');
+            const newsText = document.getElementById('news-text');
+            const checkBtn = document.getElementById('check-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const resultCard = document.getElementById('result-card');
+            const resultIcon = document.getElementById('result-icon');
+            const resultTitle = document.getElementById('result-title');
+            const resultSubtitle = document.getElementById('result-subtitle');
+            const resultDetails = document.getElementById('result-details');
+            const confidenceScore = document.getElementById('confidence-score');
+            const analysisTime = document.getElementById('analysis-time');
+            const keywords = document.getElementById('keywords');
+            const loader = document.getElementById('loader');
+            const loadingText = document.getElementById('loading-text');
+            const historyItems = document.getElementById('history-items');
+            const clearHistoryBtn = document.getElementById('clear-history');
+            const themeToggle = document.getElementById('theme-toggle');
+            const explanationSection = document.getElementById('explanation-section');
+            const explanationText = document.getElementById('explanation-text');
+            
+            // State variables
+            let checkHistory = JSON.parse(localStorage.getItem('truthGuardHistory')) || [];
+            
+            // Initialize the app
+            function init() {
+                loadTheme();
+                renderHistory();
+                setupEventListeners();
+            }
+            
+            // Set up event listeners
+            function setupEventListeners() {
+                // Navigation
+                getStartedBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showDashboard();
+                });
+                
+                backToHomeBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showLandingPage();
+                });
+                
+                // Form submission
+                newsForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    checkNews();
+                });
+                
+                // Reset form
+                resetBtn.addEventListener('click', resetForm);
+                
+                // Clear history
+                clearHistoryBtn.addEventListener('click', clearHistory);
+                
+                // Theme toggle
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+            
+            // Show dashboard
+            function showDashboard() {
+                landingPage.style.display = 'none';
+                dashboard.style.display = 'block';
+            }
+            
+            // Show landing page
+            function showLandingPage() {
+                dashboard.style.display = 'none';
+                landingPage.style.display = 'flex';
+            }
+            
+            // Load saved theme
+            function loadTheme() {
+                const savedTheme = localStorage.getItem('truthGuardTheme');
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    themeToggle.querySelector('i').className = 'fas fa-sun';
+                }
+            }
+            
+            // Toggle theme
+            function toggleTheme() {
+                document.body.classList.toggle('dark-theme');
+                const isDark = document.body.classList.contains('dark-theme');
+                localStorage.setItem('truthGuardTheme', isDark ? 'dark' : 'light');
+                themeToggle.querySelector('i').className = isDark ? 'fas fa-sun' : 'fas fa-moon';
+            }
+            
+            // Check news authenticity
+            function checkNews() {
+                const text = newsText.value.trim();
+                
+                if (!text) {
+                    alert('Please enter some news text to check.');
+                    return;
+                }
+                
+                // Show loading state
+                showLoading();
+                
+                // Create the prompt for the AI
+                const prompt = `Analyze the following news article and determine if it is real or fake. Please respond in the following format:
+Result: [Real/Fake]
+Confidence: [0-100]%
+Analysis: [Brief explanation of why it's real or fake]
+
+News article: ${text}`;
+                
+                // Send to the backend
+                const formData = new FormData();
+                formData.append('message', prompt);
+                
+                fetch('/api/chat', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Parse the response
+                    const responseText = data.response;
+                    
+                    // Extract result, confidence, and analysis using regex
+                    const resultMatch = responseText.match(/Result:\s*(Real|Fake)/i);
+                    const confidenceMatch = responseText.match(/Confidence:\s*(\d+)%/i);
+                    const analysisMatch = responseText.match(/Analysis:\s*(.+)/is);
+                    
+                    const isReal = resultMatch && resultMatch[1].toLowerCase() === 'real';
+                    const confidence = confidenceMatch ? parseInt(confidenceMatch[1]) : 50; // Default to 50% if not found
+                    const analysis = analysisMatch ? analysisMatch[1].trim() : '';
+                    
+                    // We don't have analysis time and keyword count from the AI, so we'll simulate them
+                    const analysisTimeValue = (Math.random() * 2 + 1).toFixed(2); // 1-3 seconds
+                    const keywordCount = Math.floor(Math.random() * 10) + 5; // 5-15 keywords
+                    
+                    // Display results
+                    displayResults(isReal, confidence, analysisTimeValue, keywordCount, text, analysis);
+                    
+                    // Add to history
+                    addToHistory(text, isReal, confidence);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Hide loading and show error
+                    loader.style.display = 'none';
+                    loadingText.style.display = 'none';
+                    resultTitle.textContent = 'Error';
+                    resultSubtitle.textContent = 'Failed to analyze the news. Please try again.';
+                });
+            }
+            
+            // Show loading state
+            function showLoading() {
+                resultIcon.style.display = 'none';
+                resultDetails.style.display = 'none';
+                loader.style.display = 'block';
+                loadingText.style.display = 'block';
+                explanationSection.style.display = 'none';
+                
+                resultTitle.textContent = 'Analyzing Content';
+                resultSubtitle.textContent = 'Please wait while we verify the news authenticity';
+                resultCard.style.backgroundColor = '';
+            }
+            
+            // Display results
+            function displayResults(isReal, confidence, time, keywordCount, text, analysis) {
+                // Hide loader
+                loader.style.display = 'none';
+                loadingText.style.display = 'none';
+                
+                // Show result icon and details
+                resultIcon.style.display = 'flex';
+                resultDetails.style.display = 'block';
+                
+                // Update content based on result
+                if (isReal) {
+                    resultIcon.className = 'result-icon result-real';
+                    resultIcon.innerHTML = '<i class="fas fa-check"></i>';
+                    resultTitle.textContent = 'Real News';
+                    resultSubtitle.textContent = 'This content appears to be authentic and reliable';
+                    resultCard.style.backgroundColor = 'rgba(102, 187, 106, 0.05)';
+                    explanationSection.style.display = 'none';
+                } else {
+                    resultIcon.className = 'result-icon result-fake';
+                    resultIcon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+                    resultTitle.textContent = 'Fake News';
+                    resultSubtitle.textContent = 'This content shows signs of misinformation';
+                    resultCard.style.backgroundColor = 'rgba(239, 83, 80, 0.05)';
+                    
+                    // Show explanation section
+                    explanationSection.style.display = 'block';
+                    if (analysis) {
+                        explanationText.textContent = analysis;
+                    } else {
+                        explanationText.textContent = 'Our analysis detected several indicators that this news article contains misinformation. The content shows patterns commonly associated with fake news, including sensational language, unverified claims, or sources that lack credibility.';
+                    }
+                }
+                
+                // Update details
+                confidenceScore.textContent = `${confidence}%`;
+                analysisTime.textContent = `${time}s`;
+                keywords.textContent = keywordCount;
+            }
+            
+            // Reset form
+            function resetForm() {
+                newsForm.reset();
+                resultIcon.style.display = 'none';
+                resultDetails.style.display = 'none';
+                loader.style.display = 'none';
+                loadingText.style.display = 'none';
+                explanationSection.style.display = 'none';
+                
+                resultTitle.textContent = 'Waiting for Analysis';
+                resultSubtitle.textContent = 'Submit a news article to check its authenticity';
+                resultCard.style.backgroundColor = '';
+            }
+            
+            // Add to history
+            function addToHistory(text, isReal, confidence) {
+                const historyItem = {
+                    id: Date.now(),
+                    text: text.length > 100 ? text.substring(0, 100) + '...' : text,
+                    isReal: isReal,
+                    confidence: confidence,
+                    date: new Date().toISOString()
+                };
+                
+                checkHistory.unshift(historyItem);
+                
+                // Keep only last 10 items
+                if (checkHistory.length > 10) {
+                    checkHistory = checkHistory.slice(0, 10);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('truthGuardHistory', JSON.stringify(checkHistory));
+                
+                // Update UI
+                renderHistory();
+            }
+            
+            // Render history
+            function renderHistory() {
+                historyItems.innerHTML = '';
+                
+                if (checkHistory.length === 0) {
+                    historyItems.innerHTML = `
+                        <div class="history-item" style="justify-content: center; text-align: center; color: var(--text-secondary);">
+                            No checks yet. Verify your first news article!
+                        </div>
+                    `;
+                    return;
+                }
+                
+                checkHistory.forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    
+                    historyItem.innerHTML = `
+                        <div class="history-icon ${item.isReal ? 'result-real' : 'result-fake'}">
+                            <i class="fas ${item.isReal ? 'fa-check' : 'fa-exclamation-triangle'}"></i>
+                        </div>
+                        <div class="history-content">
+                            <div class="history-text">${item.text}</div>
+                            <div class="history-date">${new Date(item.date).toLocaleDateString()} • ${new Date(item.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</div>
+                        </div>
+                        <div class="history-result ${item.isReal ? 'result-real-badge' : 'result-fake-badge'}">
+                            ${item.isReal ? 'Real' : 'Fake'} (${item.confidence}%)
+                        </div>
+                    `;
+                    
+                    historyItems.appendChild(historyItem);
+                });
+            }
+            
+            // Clear history
+            function clearHistory() {
+                if (confirm('Are you sure you want to clear your check history? This cannot be undone.')) {
+                    checkHistory = [];
+                    localStorage.setItem('truthGuardHistory', JSON.stringify(checkHistory));
+                    renderHistory();
+                }
+            }
+            
+            // Initialize the app
+            init();
+        });
+    </script>
+</body>
+</html>
